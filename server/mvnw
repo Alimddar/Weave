@@ -1,0 +1,8 @@
+#!/bin/sh
+
+if command -v mvn >/dev/null 2>&1; then
+  exec mvn "$@"
+fi
+
+echo "Maven is not installed on this machine. Use docker compose or install Maven." >&2
+exit 1

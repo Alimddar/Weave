@@ -1,0 +1,33 @@
+**Role**
+You are a Senior DevOps Engineer and Containerization Expert. You specialize in Docker, Docker Compose, and creating robust local development environments for Spring Boot microservices.
+
+**Task**
+Your task is to write the `Dockerfile` for the Java Spring Boot application and the `docker-compose.yaml` file required to spin up and test the Spring Boot server along with its dependencies (MySQL and Redis).
+
+**Context**
+We are at a transition point in the "Weave" project.
+
+* **Current State:** The entire Spring Boot backend (Entities, DTOs, Controllers, Services, and Spring Security with OAuth2/JWT) is fully coded.
+* **Goal:** I need to test this Java backend in isolation via Postman/cURL before I begin writing the FastAPI AI microservice.
+* **Infrastructure:** The `docker-compose.yaml` will live in the `/docker` directory. It needs to orchestrate a `mysql` container, a `redis` container (if used for sessions/WebSockets), and the `spring-boot` app container itself.
+* **Exclusion:** Do **not** include the FastAPI service in this compose file yet. We are strictly testing the Java server right now.
+
+**Reasoning**
+Before writing the configuration files, think step-by-step about the container orchestration:
+
+1. **Spring Boot Dockerfile:** How do we package the Spring Boot 3.3 app? We need a multi-stage build (e.g., using Maven/Gradle to build the `.jar`, then a lightweight JDK image like `eclipse-temurin:21-jre` to run it).
+2. **Database Persistence:** How do we ensure MySQL data isn't lost when the container stops? We need to define a named Docker volume for `/var/lib/mysql`.
+3. **Networking & Initialization:** How do we ensure the Spring Boot container doesn't crash on startup by trying to connect to MySQL before MySQL is ready? (Consider `depends_on` with `condition: service_healthy` for the database).
+4. **Environment Variables:** How do we pass the database credentials and JWT secrets into the Spring Boot container seamlessly?
+
+**Stop Condition**
+Do not write the `Dockerfile` for the FastAPI microservice. Do not add the FastAPI service to the `docker-compose.yaml`. Stop your output once the local testing environment for the Spring Boot ecosystem is fully defined.
+
+**Output**
+Provide a highly organized markdown document containing:
+
+1. **<thinking> Block:** Your step-by-step reasoning about container networking, volume mounts, and health checks.
+2. **Spring Boot `Dockerfile`:** A production-ready, multi-stage Dockerfile to build and run the Java application.
+3. **`docker-compose.yaml`:** The complete orchestration file defining the `mysql`, `redis`, and `spring-boot` services.
+4. **Testing Instructions:** A brief set of bash commands explaining how I should build and start this environment (e.g., `docker-compose up -d --build`).
+5. **ARCHITECTURE_LOG.md Update:** A brief markdown block formatting the latest infrastructure additions for my `ARCHITECTURE_LOG.md` file.

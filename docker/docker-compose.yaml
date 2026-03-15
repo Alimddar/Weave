@@ -1,0 +1,37 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: weave-mysql
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: weave
+      MYSQL_USER: weave_user
+      MYSQL_PASSWORD: weave_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  spring-boot:
+    build:
+      context: ../server
+      dockerfile: Dockerfile
+    container_name: weave-server
+    restart: on-failure
+    ports:
+      - "8080:8080"
+    env_file:
+      - ../server/.env
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
