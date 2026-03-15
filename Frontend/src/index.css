@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+  --text: #1d2538;
+  --text-soft: #4b5a79;
+  --surface: #ffffff;
+  --surface-soft: #f5f8ff;
+  --border: #d9e1f2;
+  --brand: #176bff;
+  --brand-2: #00a6a6;
+  --danger: #c02036;
+  --shadow: 0 14px 40px rgba(16, 44, 93, 0.12);
+
+  font-family: 'Outfit', 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: #f0f4ff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Space Grotesk', 'Outfit', sans-serif;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
